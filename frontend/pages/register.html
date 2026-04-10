@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - AgroSeva Connect</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .register-shell {
+      min-height: 100vh;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at top right, rgba(16, 185, 129, 0.14), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.12), transparent 28%),
+        linear-gradient(135deg, #f8fffb 0%, #eefbf5 46%, #f8fbff 100%);
+    }
+
+    .register-card {
+      width: 100%;
+      max-width: 880px;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2.5rem;
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.12);
+    }
+
+    .register-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .register-header h1 {
+      margin-bottom: 0.4rem;
+      color: #0f172a;
+    }
+
+    .register-header p {
+      color: #64748b;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .role-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 1rem;
+      background: #f8fafc;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .role-card.active {
+      border-color: #10b981;
+      background: #ecfdf5;
+      box-shadow: 0 14px 28px rgba(16, 185, 129, 0.12);
+    }
+
+    .role-card i {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 0.45rem;
+      color: #10b981;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      background: #f8fafc;
+      transition: 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #10b981;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+    }
+
+    .btn-register {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      box-shadow: 0 18px 34px rgba(16, 185, 129, 0.24);
+    }
+
+    .auth-footer {
+      margin-top: 1rem;
+      text-align: center;
+      color: #64748b;
+    }
+
+    .auth-footer a {
+      color: #0f766e;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2,
+      .role-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .register-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-logo">
+        <i class="fas fa-seedling"></i>
+        <span>AgroSeva <span>Connect</span></span>
+      </a>
+      <ul class="navbar-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="area-selection.html">Find Shops</a></li>
+        <li><a href="feedback.html">Complaint</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="register-shell">
+    <section class="register-card">
+      <div class="register-header">
+        <h1>Create your account</h1>
+        <p>Admin accounts are fixed by the system. Register as Farmer or Shopkeeper only.</p>
+      </div>
+
+      <form id="registerForm">
+        <div class="role-grid">
+          <div class="role-card active" data-role="FARMER">
+            <i class="fas fa-leaf"></i>
+            <strong>Farmer</strong>
+          </div>
+          <div class="role-card" data-role="SHOPKEEPER">
+            <i class="fas fa-store"></i>
+            <strong>Shopkeeper</strong>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <input id="name" type="text" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" required>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input id="phone" type="tel" maxlength="10" required>
+          </div>
+          <div class="form-group">
+            <label for="district">District</label>
+            <select id="district" required>
+              <option value="">Loading districts...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" type="password" minlength="8" required>
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" type="password" minlength="8" required>
+          </div>
+        </div>
+
+        <button class="btn-register" id="registerBtn" type="submit">Create account</button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Sign in</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/toast.js"></script>
+  <script src="../js/ui-utils.js"></script>
+  <script src="../js/auth-utils.js"></script>
+  <script src="../js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - AgroSeva Connect</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .auth-shell {
+      min-height: 100vh;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at top left, rgba(16, 185, 129, 0.14), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.16), transparent 32%),
+        linear-gradient(135deg, #f6fff7 0%, #eefbf5 48%, #eff8ff 100%);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 1080px;
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(15, 23, 42, 0.12);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .auth-hero {
+      padding: 3rem;
+      background: linear-gradient(160deg, #0f766e 0%, #10b981 48%, #84cc16 100%);
+      color: #ffffff;
+      position: relative;
+    }
+
+    .auth-hero h1 {
+      color: #ffffff;
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      margin-bottom: 1rem;
+    }
+
+    .auth-hero p {
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .auth-points {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .auth-point {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .auth-point i {
+      font-size: 1.1rem;
+      margin-top: 0.15rem;
+    }
+
+    .auth-form {
+      padding: 3rem;
+    }
+
+    .auth-form h2 {
+      margin-bottom: 0.4rem;
+      color: #0f172a;
+    }
+
+    .auth-form p {
+      color: #64748b;
+      margin-bottom: 1.5rem;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .role-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 1rem 0.85rem;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: 0.25s ease;
+      text-align: center;
+    }
+
+    .role-card.active {
+      border-color: #10b981;
+      background: #ecfdf5;
+      box-shadow: 0 14px 30px rgba(16, 185, 129, 0.12);
+    }
+
+    .role-card i {
+      display: block;
+      font-size: 1.45rem;
+      margin-bottom: 0.45rem;
+      color: #10b981;
+    }
+
+    .role-card.admin i {
+      color: #f59e0b;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: #0f172a;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      background: #f8fafc;
+      transition: 0.2s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #10b981;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+    }
+
+    .helper-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      color: #64748b;
+      font-size: 0.92rem;
+    }
+
+    .helper-row a {
+      color: #0f766e;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .admin-note {
+      display: none;
+      border-radius: 16px;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.6;
+    }
+
+    .admin-note.show {
+      display: block;
+    }
+
+    .btn-login {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 18px 34px rgba(16, 185, 129, 0.25);
+    }
+
+    .auth-footer {
+      margin-top: 1.2rem;
+      text-align: center;
+      color: #64748b;
+    }
+
+    .auth-footer a {
+      color: #0f766e;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+      .auth-card {
+        grid-template-columns: 1fr;
+      }
+
+      .role-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-logo">
+        <i class="fas fa-seedling"></i>
+        <span>AgroSeva <span>Connect</span></span>
+      </a>
+      <ul class="navbar-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="area-selection.html">Find Shops</a></li>
+        <li><a href="feedback.html">Complaint</a></li>
+        <li><a href="login.html" class="active">Login</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="auth-shell">
+    <section class="auth-card">
+      <div class="auth-hero">
+        <h1>One platform, three clear roles.</h1>
+        <p>Farmers browse shops and products, shopkeepers manage their business, and the platform admin stays on a separate control page.</p>
+
+        <div class="auth-points">
+          <div class="auth-point">
+            <i class="fas fa-leaf"></i>
+            <div>
+              <strong>Farmer</strong>
+              <div>Choose your area and view shop details with seeded sample data everywhere.</div>
+            </div>
+          </div>
+          <div class="auth-point">
+            <i class="fas fa-store"></i>
+            <div>
+              <strong>Shopkeeper</strong>
+              <div>Add shops, list products, update information, and remove anything you own.</div>
+            </div>
+          </div>
+          <div class="auth-point">
+            <i class="fas fa-crown"></i>
+            <div>
+              <strong>Admin</strong>
+              <div>Use the fixed platform admin account for the separate admin dashboard only.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-form">
+        <h2>Sign in</h2>
+        <p>Select the role you want to enter with, then use the matching credentials.</p>
+
+        <div class="role-grid">
+          <div class="role-card admin" data-role="ADMIN">
+            <i class="fas fa-crown"></i>
+            <strong>Admin</strong>
+          </div>
+          <div class="role-card active" data-role="FARMER">
+            <i class="fas fa-leaf"></i>
+            <strong>Farmer</strong>
+          </div>
+          <div class="role-card" data-role="SHOPKEEPER">
+            <i class="fas fa-store"></i>
+            <strong>Shopkeeper</strong>
+          </div>
+        </div>
+
+        <div class="admin-note" id="adminNote">
+          Fixed admin login:
+          <br>
+          <strong>Email:</strong> admin@gmail.com
+          <br>
+          <strong>Password:</strong> 123
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="Enter your email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="Enter your password" required>
+          </div>
+
+          <div class="helper-row">
+            <label><input type="checkbox" id="remember"> Remember email</label>
+            <a href="forgot-password.html">Forgot password?</a>
+          </div>
+
+          <button class="btn-login" id="loginBtn" type="submit">Login</button>
+        </form>
+
+        <div class="auth-footer">
+          Need a farmer or shopkeeper account? <a href="register.html">Register here</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/toast.js"></script>
+  <script src="../js/ui-utils.js"></script>
+  <script src="../js/auth-utils.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>

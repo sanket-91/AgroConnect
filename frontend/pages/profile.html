@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - AgroSeva Connect</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .profile-page {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+      padding: 2rem;
+    }
+
+    .profile-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: slideInDown 0.6s ease-out;
+    }
+
+    .profile-title h1 {
+      margin: 0 0 0.4rem;
+      color: #1f2937;
+    }
+
+    .profile-title p {
+      margin: 0;
+      color: #6b7280;
+    }
+
+    .profile-card {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.1);
+      animation: slideInUp 0.6s ease-out;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .profile-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .readonly-field {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+
+    @media (max-width: 768px) {
+      .profile-page {
+        padding: 1.5rem;
+      }
+      .profile-card {
+        padding: 1.5rem;
+      }
+      .profile-actions {
+        flex-direction: column;
+      }
+      .profile-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-logo">
+        <i class="fas fa-seedling"></i>
+        <span>AgroSeva <span>Connect</span></span>
+      </a>
+      <ul class="navbar-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="area-selection.html">Find Shops</a></li>
+        <li><a href="feedback.html">Complaint</a></li>
+        <li><a href="shop-listing.html">Shops</a></li>
+        <li><a href="#" class="logout-nav-link" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="profile-page">
+    <div class="profile-wrapper">
+      <div class="profile-header">
+        <div class="profile-title">
+          <h1>My Profile</h1>
+          <p>Keep your account details accurate for a smoother experience.</p>
+        </div>
+        <div class="badge badge-success pulse"><i class="fas fa-shield-alt"></i> Secure Account</div>
+      </div>
+
+      <div class="profile-card">
+        <form id="profileForm">
+          <div class="profile-grid">
+            <div class="form-group">
+              <label for="profileName">Full Name</label>
+              <input type="text" id="profileName" required>
+            </div>
+            <div class="form-group">
+              <label for="profileEmail">Email</label>
+              <input type="email" id="profileEmail" class="readonly-field" readonly>
+            </div>
+            <div class="form-group">
+              <label for="profilePhone">Phone</label>
+              <input type="tel" id="profilePhone" required>
+            </div>
+            <div class="form-group">
+              <label for="profileRole">Role</label>
+              <input type="text" id="profileRole" class="readonly-field" readonly>
+            </div>
+            <div class="form-group">
+              <label for="profileDistrict">District</label>
+              <input type="text" id="profileDistrict">
+            </div>
+            <div class="form-group">
+              <label for="profileTaluka">Taluka</label>
+              <input type="text" id="profileTaluka">
+            </div>
+            <div class="form-group">
+              <label for="profileVillage">Village</label>
+              <input type="text" id="profileVillage">
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <button type="button" class="btn btn-outline" id="refreshProfile">
+              <i class="fas fa-rotate"></i>
+              Refresh
+            </button>
+            <button type="submit" class="btn btn-primary" id="saveProfileBtn">
+              <i class="fas fa-save"></i>
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/ui-utils.js"></script>
+  <script src="../js/toast.js"></script>
+  <script src="../js/auth-utils.js"></script>
+  <script src="../js/profile.js"></script>
+  <script src="../js/profile-menu.js"></script>
+  <script>
+    bindLogoutTrigger(document.getElementById('logoutBtn'), {
+      pendingText: '<i class="fas fa-spinner fa-spin"></i> Logging out...'
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+{
+    "generatedAt":  "2026-02-13T12:42:15.2996519+05:30",
+    "summary":  {
+                    "total":  36,
+                    "passed":  25,
+                    "failed":  11
+                },
+    "accounts":  [
+                     {
+                         "key":  "admin",
+                         "role":  "ADMIN",
+                         "email":  "audit.admin.p.1770966729@example.com",
+                         "password":  "AuditPass#2026A",
+                         "id":  12
+                     },
+                     {
+                         "key":  "shopkeeper",
+                         "role":  "SHOPKEEPER",
+                         "email":  "audit.shop.p.1770966729@example.com",
+                         "password":  "AuditPass#2026S!N",
+                         "id":  13
+                     },
+                     {
+                         "key":  "user",
+                         "role":  "FARMER",
+                         "email":  "audit.user.p.1770966729@example.com",
+                         "password":  "ResetPass#2026OK",
+                         "id":  14
+                     }
+                 ],
+    "checks":  [
+                   {
+                       "name":  "register_admin",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "User registered successfully",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "register_shopkeeper",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "User registered successfully",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "register_user",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "User registered successfully",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "login_admin",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "Login successful",
+                       "details":  "role=ADMIN",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "login_shopkeeper",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "Login successful",
+                       "details":  "role=SHOPKEEPER",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "login_user",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "Login successful",
+                       "details":  "role=FARMER",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "auth_me_user",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "Authenticated user retrieved",
+                       "details":  "returnedRole=FARMER",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "change_password_user",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "Password updated successfully",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "auth_me_shopkeeper",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "Authenticated user retrieved",
+                       "details":  "returnedRole=SHOPKEEPER",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "change_password_shopkeeper",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "Password updated successfully",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "settings_forbidden_user",
+                       "passed":  false,
+                       "status":  403,
+                       "message":  "",
+                       "details":  "non-admin should be blocked from system settings only",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "settings_forbidden_shopkeeper",
+                       "passed":  false,
+                       "status":  403,
+                       "message":  "",
+                       "details":  "non-admin should be blocked from system settings only",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "session_flow_login",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "Login successful",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "session_flow_dashboard",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "Shops retrieved successfully",
+                       "details":  "using /shops as dashboard data source",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "session_flow_profile",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "Authenticated user retrieved",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "session_flow_logout",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "Logged out successfully",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "session_flow_post_logout_block",
+                       "passed":  true,
+                       "status":  401,
+                       "message":  "Authentication required",
+                       "details":  "",
+                       "raw":  "{\"statusCode\":401,\"message\":\"Authentication required\",\"data\":null,\"success\":false}"
+                   },
+                   {
+                       "name":  "forgot_password_existing",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "If the email is registered, a reset link has been sent",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "forgot_password_nonexistent_generic",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "If the email is registered, a reset link has been sent",
+                       "details":  "message should match existing-email response",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "reset_password_invalid_token",
+                       "passed":  true,
+                       "status":  400,
+                       "message":  "Invalid or expired token",
+                       "details":  "",
+                       "raw":  "{\"statusCode\":400,\"message\":\"Invalid or expired token\",\"data\":null,\"success\":false}"
+                   },
+                   {
+                       "name":  "reset_password_valid_token",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "Password reset successful",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "reset_password_old_password_rejected",
+                       "passed":  true,
+                       "status":  401,
+                       "message":  "Invalid email or password",
+                       "details":  "",
+                       "raw":  "{\"statusCode\":401,\"message\":\"Invalid email or password\",\"data\":null,\"success\":false}"
+                   },
+                   {
+                       "name":  "reset_password_new_password_works",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "Login successful",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "reset_password_expired_token",
+                       "passed":  true,
+                       "status":  400,
+                       "message":  "Invalid or expired token",
+                       "details":  "",
+                       "raw":  "{\"statusCode\":400,\"message\":\"Invalid or expired token\",\"data\":null,\"success\":false}"
+                   },
+                   {
+                       "name":  "role_admin_settings_allowed",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "System settings retrieved",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "role_admin_reports_allowed",
+                       "passed":  false,
+                       "status":  500,
+                       "message":  "Internal server error",
+                       "details":  "",
+                       "raw":  "{\"statusCode\":500,\"message\":\"Internal server error\",\"data\":null,\"success\":false}"
+                   },
+                   {
+                       "name":  "role_admin_auth_list_allowed",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "Users retrieved successfully",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "role_shopkeeper_settings_denied",
+                       "passed":  false,
+                       "status":  403,
+                       "message":  "",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "role_shopkeeper_reports_denied",
+                       "passed":  false,
+                       "status":  403,
+                       "message":  "",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "role_shopkeeper_auth_list_denied",
+                       "passed":  false,
+                       "status":  403,
+                       "message":  "",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "role_user_shops_allowed",
+                       "passed":  true,
+                       "status":  200,
+                       "message":  "Shops retrieved successfully",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "role_user_create_shop_denied",
+                       "passed":  false,
+                       "status":  403,
+                       "message":  "",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "role_user_settings_denied",
+                       "passed":  false,
+                       "status":  403,
+                       "message":  "",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "role_user_auth_list_denied",
+                       "passed":  false,
+                       "status":  403,
+                       "message":  "",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "error_unauth_settings_401",
+                       "passed":  false,
+                       "status":  401,
+                       "message":  "",
+                       "details":  "",
+                       "raw":  ""
+                   },
+                   {
+                       "name":  "error_unauth_change_password_401",
+                       "passed":  false,
+                       "status":  401,
+                       "message":  "",
+                       "details":  "",
+                       "raw":  ""
+                   }
+               ]
+}

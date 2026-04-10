@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - AgroSeva Connect</title>
+  <meta name="description" content="High-performance AgroSeva Connect admin dashboard for moderating users, shops, and products.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    :root {
+      --admin-bg: #f3f7f2;
+      --admin-surface: rgba(255, 255, 255, 0.7);
+      --admin-surface-strong: rgba(255, 255, 255, 0.86);
+      --admin-border: rgba(255, 255, 255, 0.45);
+      --admin-shadow: 0 24px 55px rgba(15, 23, 42, 0.12);
+      --admin-primary: #2d5a27;
+      --admin-primary-soft: #3f7b37;
+      --admin-amber: #d97706;
+      --admin-danger: #b91c1c;
+      --admin-text: #0f172a;
+      --admin-muted: #64748b;
+      --admin-line: rgba(148, 163, 184, 0.22);
+      --admin-radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--admin-text);
+      background:
+        radial-gradient(circle at top left, rgba(45, 90, 39, 0.18), transparent 26%),
+        radial-gradient(circle at bottom right, rgba(217, 119, 6, 0.16), transparent 22%),
+        linear-gradient(180deg, #edf4ec 0%, #f7faf8 100%);
+    }
+
+    .admin-suite {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 1.5rem;
+      padding: 1.5rem;
+    }
+
+    .glass-card {
+      background: var(--admin-surface);
+      border: 1px solid var(--admin-border);
+      border-radius: var(--admin-radius);
+      box-shadow: var(--admin-shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .admin-sidebar {
+      position: sticky;
+      top: 1.5rem;
+      height: calc(100vh - 3rem);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      background: linear-gradient(180deg, rgba(24, 44, 21, 0.94), rgba(45, 90, 39, 0.92));
+      color: #f8fafc;
+      border-radius: 28px;
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.22);
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .sidebar-mark {
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #d1fae5;
+    }
+
+    .sidebar-brand h1,
+    .sidebar-brand p {
+      margin: 0;
+    }
+
+    .sidebar-brand h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .sidebar-brand p,
+    .sidebar-meta,
+    .sidebar-footer {
+      color: rgba(241, 245, 249, 0.72);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .sidebar-nav {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .sidebar-link,
+    .sidebar-logout {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.06);
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sidebar-link:hover,
+    .sidebar-link.active,
+    .sidebar-logout:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .sidebar-spacer {
+      flex: 1;
+    }
+
+    .admin-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .hero-panel,
+    .stats-grid,
+    .section-card {
+      min-width: 0;
+    }
+
+    .hero-panel {
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .hero-panel h2,
+    .hero-panel p {
+      margin: 0;
+    }
+
+    .hero-panel h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-panel p {
+      margin-top: 0.4rem;
+      color: var(--admin-muted);
+      max-width: 760px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card {
+      padding: 1.2rem;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .stat-topline {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .stat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(45, 90, 39, 0.12);
+      color: var(--admin-primary);
+    }
+
+    .stat-card.warning .stat-icon {
+      background: rgba(217, 119, 6, 0.14);
+      color: var(--admin-amber);
+    }
+
+    .stat-card .label {
+      color: var(--admin-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .stat-card .value {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .stat-card .meta {
+      color: var(--admin-muted);
+      font-size: 0.9rem;
+    }
+
+    .section-card {
+      padding: 1.35rem;
+      display: grid;
+      gap: 1rem;
+      content-visibility: auto;
+      contain-intrinsic-size: 520px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-head h3,
+    .section-head p {
+      margin: 0;
+    }
+
+    .section-head h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      margin-top: 0.25rem;
+      color: var(--admin-muted);
+      line-height: 1.6;
+    }
+
+    .section-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--admin-line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.52);
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+      padding: 1rem 0.95rem;
+      border-bottom: 1px solid var(--admin-line);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .admin-table th {
+      color: var(--admin-muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.64);
+    }
+
+    .admin-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .stacked-cell {
+      display: grid;
+      gap: 0.2rem;
+      min-width: 0;
+    }
+
+    .stacked-cell strong,
+    .stacked-cell span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stacked-cell span {
+      color: var(--admin-muted);
+      font-size: 0.88rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.38rem 0.74rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      line-height: 1;
+      border: 1px solid transparent;
+    }
+
+    .badge.success {
+      background: rgba(34, 197, 94, 0.12);
+      color: #15803d;
+      border-color: rgba(34, 197, 94, 0.18);
+    }
+
+    .badge.pending,
+    .badge.warning {
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--admin-amber);
+      border-color: rgba(245, 158, 11, 0.18);
+    }
+
+    .badge.danger {
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--admin-danger);
+      border-color: rgba(239, 68, 68, 0.18);
+    }
+
+    .badge.secondary {
+      background: rgba(100, 116, 139, 0.12);
+      color: var(--admin-muted);
+      border-color: rgba(100, 116, 139, 0.18);
+    }
+
+    .toolbar-input,
+    .toolbar-select,
+    .modal-input,
+    .modal-select,
+    .modal-textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.82rem 0.95rem;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--admin-text);
+      font: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .modal-textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .toolbar-input:focus,
+    .toolbar-select:focus,
+    .modal-input:focus,
+    .modal-select:focus,
+    .modal-textarea:focus {
+      outline: none;
+      border-color: rgba(45, 90, 39, 0.45);
+      box-shadow: 0 0 0 4px rgba(45, 90, 39, 0.12);
+    }
+
+    .button-row,
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.78rem 1rem;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--admin-primary), var(--admin-primary-soft));
+      color: #ffffff;
+      box-shadow: 0 14px 24px rgba(45, 90, 39, 0.22);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--admin-text);
+      border-color: rgba(148, 163, 184, 0.22);
+    }
+
+    .btn-warning {
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--admin-amber);
+      border-color: rgba(245, 158, 11, 0.2);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--admin-danger);
+      border-color: rgba(239, 68, 68, 0.2);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--admin-muted);
+      border-color: rgba(148, 163, 184, 0.18);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .product-card {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 0.95rem;
+      padding: 1rem;
+      border-radius: 18px;
+      border: 1px solid var(--admin-line);
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .product-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(45, 90, 39, 0.16), rgba(45, 90, 39, 0.04));
+      color: var(--admin-primary);
+      font-size: 1.25rem;
+      font-weight: 900;
+      overflow: hidden;
+    }
+
+    .product-card h4,
+    .product-card p {
+      margin: 0;
+    }
+
+    .product-card h4 {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .product-card p {
+      color: var(--admin-muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.6rem 0;
+    }
+
+    .product-meta .badge {
+      font-size: 0.74rem;
+    }
+
+    .empty-state {
+      display: grid;
+      place-items: center;
+      gap: 0.75rem;
+      padding: 2.75rem 1.5rem;
+      text-align: center;
+      border: 1px dashed var(--admin-line);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.42);
+      color: var(--admin-muted);
+    }
+
+    .empty-state-icon {
+      width: 72px;
+      height: 72px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 22px;
+      background: rgba(45, 90, 39, 0.08);
+      color: var(--admin-primary);
+    }
+
+    .empty-state h4,
+    .empty-state p {
+      margin: 0;
+    }
+
+    .empty-state h4 {
+      color: var(--admin-text);
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .section-status {
+      color: var(--admin-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-top: 0.25rem;
+    }
+
+    .pagination-copy {
+      margin: 0;
+      color: var(--admin-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .pagination-actions {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .admin-table-skeleton th,
+    .admin-table-skeleton td {
+      background: transparent;
+    }
+
+    .skeleton-card {
+      align-items: start;
+    }
+
+    .skeleton-stack {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .skeleton-block,
+    .skeleton-line,
+    .skeleton-button {
+      position: relative;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(226, 232, 240, 0.92);
+    }
+
+    .skeleton-block::after,
+    .skeleton-line::after,
+    .skeleton-button::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+      animation: skeleton-shimmer 1.2s ease-in-out infinite;
+    }
+
+    .skeleton-block {
+      min-height: 72px;
+      border-radius: 18px;
+    }
+
+    .skeleton-line {
+      height: 12px;
+      width: 100%;
+    }
+
+    .skeleton-line.w-40 {
+      width: 40%;
+    }
+
+    .skeleton-line.w-50 {
+      width: 50%;
+    }
+
+    .skeleton-line.w-60 {
+      width: 60%;
+    }
+
+    .skeleton-line.w-80 {
+      width: 80%;
+    }
+
+    .skeleton-button {
+      width: 160px;
+      height: 44px;
+      border-radius: 14px;
+    }
+
+    @keyframes skeleton-shimmer {
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    .modal-shell {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 3000;
+    }
+
+    .modal-shell.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(720px, 100%);
+      max-height: calc(100vh - 2rem);
+      overflow: auto;
+      padding: 1.25rem;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.56);
+      border-radius: 28px;
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(20px);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-head h3,
+    .modal-head p {
+      margin: 0;
+    }
+
+    .modal-head p {
+      margin-top: 0.25rem;
+      color: var(--admin-muted);
+      line-height: 1.6;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .field label {
+      color: #334155;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-top: 1.1rem;
+    }
+
+    @media (max-width: 1180px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .admin-suite {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-sidebar {
+        position: static;
+        height: auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .admin-suite {
+        padding: 1rem;
+      }
+
+      .hero-panel,
+      .section-card,
+      .stat-card {
+        padding: 1rem;
+      }
+
+      .stats-grid,
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        align-items: flex-start;
+      }
+
+      .hero-actions,
+      .section-tools,
+      .button-row,
+      .row-actions,
+      .modal-actions,
+      .pagination-bar,
+      .pagination-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .hero-actions .btn,
+      .section-tools .btn,
+      .section-tools .toolbar-input,
+      .section-tools .toolbar-select,
+      .modal-actions .btn {
+        width: 100%;
+      }
+
+      .product-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="admin-suite">
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-mark"><i data-lucide="shield-check"></i></div>
+        <div>
+          <h1>AgroSeva Control</h1>
+          <p>Admin management suite</p>
+        </div>
+      </div>
+
+      <p class="sidebar-meta">Monitor users, moderate shops and products, and keep platform quality high from one workspace.</p>
+
+      <nav class="sidebar-nav">
+        <a class="sidebar-link active" href="#overview"><i data-lucide="layout-dashboard"></i>Overview</a>
+        <a class="sidebar-link" href="#users"><i data-lucide="users"></i>Users</a>
+        <a class="sidebar-link" href="#shops"><i data-lucide="store"></i>Shops</a>
+        <a class="sidebar-link" href="#products"><i data-lucide="boxes"></i>Products</a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <p class="sidebar-footer">Fixed admin account: <strong>admin@gmail.com</strong></p>
+      <button class="sidebar-logout" id="logoutBtn" type="button"><i data-lucide="log-out"></i>Logout</button>
+    </aside>
+
+    <section class="admin-main">
+      <section class="hero-panel glass-card" id="overview">
+        <div>
+          <h2>Admin Dashboard</h2>
+          <p>Upgrade the marketplace with faster approvals, clearer moderation signals, and premium workspace controls tailored for AgroSeva Connect.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-secondary" type="button" id="refreshDashboardBtn"><i data-lucide="refresh-cw"></i>Refresh</button>
+          <button class="btn btn-primary" type="button" id="openAddShopBtn"><i data-lucide="plus"></i>Add Shop</button>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card glass-card">
+          <div class="stat-topline">
+            <div>
+              <div class="label">Total Users</div>
+              <div class="value" id="totalUsers">0</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="users"></i></div>
+          </div>
+          <div class="meta" id="farmerCountMeta">0 farmers registered</div>
+        </article>
+        <article class="stat-card glass-card">
+          <div class="stat-topline">
+            <div>
+              <div class="label">Total Shops</div>
+              <div class="value" id="totalShops">0</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="store"></i></div>
+          </div>
+          <div class="meta" id="verifiedShopsMeta">0 verified shops</div>
+        </article>
+        <article class="stat-card glass-card">
+          <div class="stat-topline">
+            <div>
+              <div class="label">Total Products</div>
+              <div class="value" id="totalProducts">0</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="boxes"></i></div>
+          </div>
+          <div class="meta" id="productsMeta">Across all listed shops</div>
+        </article>
+        <article class="stat-card glass-card warning">
+          <div class="stat-topline">
+            <div>
+              <div class="label">Active Users</div>
+              <div class="value" id="activeUsers">0</div>
+            </div>
+            <div class="stat-icon"><i data-lucide="badge-check"></i></div>
+          </div>
+          <div class="meta" id="pendingShopsMeta">0 pending shop approvals</div>
+        </article>
+      </section>
+
+      <section class="section-card glass-card" id="users">
+        <div class="section-head">
+          <div>
+            <h3>Users</h3>
+            <p>Search accounts quickly and review role distribution across the platform.</p>
+          </div>
+          <div class="section-tools">
+            <input class="toolbar-input" id="userSearchInput" type="search" placeholder="Search users by name, email, or district">
+          </div>
+        </div>
+        <div id="usersWrap"></div>
+      </section>
+
+      <section class="section-card glass-card" id="shops">
+        <div class="section-head">
+          <div>
+            <h3>Shop Authority &amp; Management</h3>
+            <p>Approve pending shops, delete invalid listings, and add trusted shops directly from the admin suite.</p>
+          </div>
+          <div class="section-tools">
+            <input class="toolbar-input" id="shopSearchInput" type="search" placeholder="Search by shop, owner, district, or status">
+            <button class="btn btn-primary" type="button" id="sectionAddShopBtn"><i data-lucide="plus"></i>Add Shop</button>
+          </div>
+        </div>
+        <div id="shopsWrap"></div>
+      </section>
+
+      <section class="section-card glass-card" id="products">
+        <div class="section-head">
+          <div>
+            <h3>Product Oversight</h3>
+            <p>Filter products by shop, review stock and pricing, and remove inappropriate listings with moderation controls.</p>
+          </div>
+          <div class="section-tools">
+            <input class="toolbar-input" id="productSearchInput" type="search" placeholder="Search products by name, category, or shop">
+          </div>
+        </div>
+        <div id="productsWrap"></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal-shell" id="shopModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>Add Shop</h3>
+          <p>Create a new verified shop listing and assign it to a shopkeeper.</p>
+        </div>
+        <button class="btn btn-ghost" type="button" data-close-modal="shopModal"><i data-lucide="x"></i></button>
+      </div>
+      <form id="shopForm">
+        <div class="modal-grid">
+          <div class="field full">
+            <label for="shopOwnerId">Shop Owner *</label>
+            <select class="modal-select" id="shopOwnerId" required></select>
+          </div>
+          <div class="field">
+            <label for="shopName">Shop Name *</label>
+            <input class="modal-input" id="shopName" type="text" required>
+          </div>
+          <div class="field">
+            <label for="shopCategory">Category</label>
+            <input class="modal-input" id="shopCategory" type="text" placeholder="Seeds, Fertilizer, Tools">
+          </div>
+          <div class="field">
+            <label for="shopPhone">Phone *</label>
+            <input class="modal-input" id="shopPhone" type="tel" required>
+          </div>
+          <div class="field">
+            <label for="shopDistrict">District *</label>
+            <input class="modal-input" id="shopDistrict" type="text" required>
+          </div>
+          <div class="field">
+            <label for="shopTaluka">Taluka</label>
+            <input class="modal-input" id="shopTaluka" type="text">
+          </div>
+          <div class="field">
+            <label for="shopVillage">Village</label>
+            <input class="modal-input" id="shopVillage" type="text">
+          </div>
+          <div class="field full">
+            <label for="shopLocation">Location *</label>
+            <input class="modal-input" id="shopLocation" type="text" required placeholder="Market yard, main road, landmark">
+          </div>
+          <div class="field full">
+            <label for="shopAddress">Address</label>
+            <input class="modal-input" id="shopAddress" type="text" placeholder="Full delivery or storefront address">
+          </div>
+          <div class="field full">
+            <label for="shopDescription">Description</label>
+            <textarea class="modal-textarea" id="shopDescription" placeholder="Short description for the new shop"></textarea>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close-modal="shopModal">Cancel</button>
+          <button class="btn btn-primary" type="submit" id="saveShopBtn"><i data-lucide="save"></i>Save Shop</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-shell" id="confirmModal" aria-hidden="true">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="confirmTitle">Confirm Action</h3>
+          <p id="confirmMessage">Please confirm this action.</p>
+        </div>
+        <button class="btn btn-ghost" type="button" data-close-modal="confirmModal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" type="button" data-close-modal="confirmModal">Cancel</button>
+        <button class="btn btn-danger" type="button" id="confirmActionBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/ui-utils.js"></script>
+  <script src="../js/toast.js"></script>
+  <script src="../js/auth-utils.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

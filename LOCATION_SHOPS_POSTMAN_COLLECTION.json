@@ -1,0 +1,384 @@
+{
+  "info": {
+    "name": "AgroSeva Connect - Location-Based Shops API",
+    "description": "Test collection for location-based shop discovery APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Shop Discovery",
+      "item": [
+        {
+          "name": "Discover Nearby Shops",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/shops/google/nearby?lat=18.5204&lng=73.8567&radius=5000&minRating=0",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "shops", "google", "nearby"],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "18.5204",
+                  "description": "Latitude (required)"
+                },
+                {
+                  "key": "lng",
+                  "value": "73.8567",
+                  "description": "Longitude (required)"
+                },
+                {
+                  "key": "radius",
+                  "value": "5000",
+                  "description": "Search radius in meters (optional, default: 5000)"
+                },
+                {
+                  "key": "category",
+                  "value": "",
+                  "description": "Shop category filter (optional)",
+                  "disabled": true
+                },
+                {
+                  "key": "minRating",
+                  "value": "0",
+                  "description": "Minimum rating filter (optional)"
+                }
+              ]
+            },
+            "description": "Discover agriculture shops near a specific location.\n\nPune coordinates: 18.5204°N, 73.8567°E\nNashik coordinates: 19.9975°N, 73.7898°E\nNagpur coordinates: 21.1207°N, 79.0882°E"
+          },
+          "response": []
+        },
+        {
+          "name": "Find Shops by District - Pune",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/shops/google/district/Pune",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "shops", "google", "district", "Pune"]
+            },
+            "description": "Get all agriculture shops in a specific district"
+          },
+          "response": []
+        },
+        {
+          "name": "Find Shops by District - Nashik",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/shops/google/district/Nashik",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "shops", "google", "district", "Nashik"]
+            },
+            "description": "Get all agriculture shops in Nashik district"
+          },
+          "response": []
+        },
+        {
+          "name": "Find Shops by Taluka",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/shops/google/taluka/Haveli",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "shops", "google", "taluka", "Haveli"]
+            },
+            "description": "Get all agriculture shops in a specific taluka (sub-district)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Google Sync",
+      "item": [
+        {
+          "name": "Sync Shops from Google - Pune",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"radiusMeters\": 5000,\n  \"keyword\": \"Krushi Seva Kendra\",\n  \"category\": null\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/shops/google/sync-google",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "shops", "google", "sync-google"]
+            },
+            "description": "Sync agriculture shops from Google Places API around a location.\n\nNote: This will call Google Places API and cache results in the database for 7 days."
+          },
+          "response": []
+        },
+        {
+          "name": "Sync Shops from Google - Nagpur",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitude\": 21.1207,\n  \"longitude\": 79.0882,\n  \"radiusMeters\": 5000,\n  \"keyword\": \"Fertilizer shop\",\n  \"category\": null\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/shops/google/sync-google",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "shops", "google", "sync-google"]
+            },
+            "description": "Sync agriculture shops from Google Places API around Nagpur"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Test Locations",
+      "item": [
+        {
+          "name": "Pune - Haveli Area",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/shops/google/nearby?lat=18.52&lng=73.86&radius=2000",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "shops", "google", "nearby"],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "18.52"
+                },
+                {
+                  "key": "lng",
+                  "value": "73.86"
+                },
+                {
+                  "key": "radius",
+                  "value": "2000"
+                }
+              ]
+            },
+            "description": "Find shops near Haveli area, Pune\nCoordinates: 18.52°N, 73.86°E"
+          },
+          "response": []
+        },
+        {
+          "name": "Nashik - City Center",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/shops/google/nearby?lat=19.9975&lng=73.7898&radius=3000",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "shops", "google", "nearby"],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "19.9975"
+                },
+                {
+                  "key": "lng",
+                  "value": "73.7898"
+                },
+                {
+                  "key": "radius",
+                  "value": "3000"
+                }
+              ]
+            },
+            "description": "Find shops near Nashik city center\nCoordinates: 19.9975°N, 73.7898°E"
+          },
+          "response": []
+        },
+        {
+          "name": "Nagpur - Airport Area",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/shops/google/nearby?lat=21.12&lng=79.09&radius=4000",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "shops", "google", "nearby"],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "21.12"
+                },
+                {
+                  "key": "lng",
+                  "value": "79.09"
+                },
+                {
+                  "key": "radius",
+                  "value": "4000"
+                }
+              ]
+            },
+            "description": "Find shops near Nagpur airport area\nCoordinates: 21.12°N, 79.09°E"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Filtering Examples",
+      "item": [
+        {
+          "name": "High-Rated Shops (4.5+) Near Pune",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/shops/google/nearby?lat=18.5204&lng=73.8567&radius=5000&minRating=4.5",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "shops", "google", "nearby"],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "18.5204"
+                },
+                {
+                  "key": "lng",
+                  "value": "73.8567"
+                },
+                {
+                  "key": "radius",
+                  "value": "5000"
+                },
+                {
+                  "key": "minRating",
+                  "value": "4.5",
+                  "description": "Only show shops with 4.5+ star rating"
+                }
+              ]
+            },
+            "description": "Find only highly-rated shops (4.5 stars and above) near Pune"
+          },
+          "response": []
+        },
+        {
+          "name": "Shops Within 2km of Pune Center",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/shops/google/nearby?lat=18.5204&lng=73.8567&radius=2000",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "shops", "google", "nearby"],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "18.5204"
+                },
+                {
+                  "key": "lng",
+                  "value": "73.8567"
+                },
+                {
+                  "key": "radius",
+                  "value": "2000",
+                  "description": "Limit to 2km radius"
+                }
+              ]
+            },
+            "description": "Find shops within a tight 2km radius of Pune city center"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

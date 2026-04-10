@@ -1,0 +1,26 @@
+[
+    {
+        "key":  "admin",
+        "role":  "ADMIN",
+        "email":  "audit.admin.1770964832@example.com",
+        "registerSuccess":  true,
+        "registerMessage":  "User registered successfully",
+        "password":  "AuditPass#2026A"
+    },
+    {
+        "key":  "shopkeeper",
+        "role":  "SHOPKEEPER",
+        "email":  "audit.shop.1770964832@example.com",
+        "registerSuccess":  true,
+        "registerMessage":  "User registered successfully",
+        "password":  "AuditPass#2026S"
+    },
+    {
+        "key":  "user",
+        "role":  "FARMER",
+        "email":  "audit.user.1770964832@example.com",
+        "registerSuccess":  true,
+        "registerMessage":  "User registered successfully",
+        "password":  "AuditPass#2026U"
+    }
+]

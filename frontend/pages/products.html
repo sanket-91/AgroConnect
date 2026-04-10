@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Products - AgroSeva Connect</title>
+  <meta name="description" content="Browse paginated agricultural products on AgroSeva Connect with faster loading and optimized product search.">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .product-container {
+      padding: 2rem;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, rgba(56, 189, 248, 0.05) 100%);
+      min-height: calc(100vh - 80px);
+    }
+
+    .product-header {
+      max-width: 1200px;
+      margin: 0 auto 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .product-header h1 {
+      color: #10b981;
+      margin-bottom: 0;
+    }
+
+    .search-box {
+      position: relative;
+      width: 300px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.5rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+      pointer-events: none;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid transparent;
+      animation: slideInUp 0.6s ease-out;
+      content-visibility: auto;
+      contain-intrinsic-size: 340px;
+    }
+
+    .product-card:nth-child(n+1) {
+      animation-delay: calc(0.1s * var(--card-index));
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15);
+      border-color: #34d399;
+    }
+
+    .product-image {
+      height: 200px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image i {
+      font-size: 3.5rem;
+      color: #34d399;
+      opacity: 0.7;
+    }
+
+    .product-body {
+      padding: 1.5rem;
+    }
+
+    .product-name {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-category {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #10b981;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .product-unit {
+      color: #6b7280;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .product-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .price-current {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #10b981;
+    }
+
+    .price-original {
+      font-size: 1rem;
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+
+    .price-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-left: auto;
+    }
+
+    .badge-fair {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+    }
+
+    .badge-fair.pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    .badge-overpriced {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
+    }
+
+    .badge-overpriced.pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    .product-footer {
+      padding-top: 1rem;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn-product {
+      flex: 1;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-add-cart {
+      background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    }
+
+    .btn-add-cart:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-info {
+      background: #f3f4f6;
+      color: #374151;
+      border: 1px solid #e5e7eb;
+    }
+
+    .btn-info:hover {
+      background: #e5e7eb;
+    }
+
+    .table-view-btn {
+      padding: 0.75rem 1.5rem;
+      background: white;
+      border: 2px solid #10b981;
+      color: #10b981;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .table-view-btn:hover {
+      background: #10b981;
+      color: white;
+    }
+
+    .table-view {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+      margin-top: 2rem;
+      display: none;
+    }
+
+    .table-view.active {
+      display: table;
+    }
+
+    .table-view th {
+      background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+      color: white;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .table-view td {
+      padding: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .table-view tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-view tr:hover {
+      background: #f9fafb;
+    }
+
+    .products-pagination {
+      max-width: 1200px;
+      margin: 1.5rem auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .products-pagination p {
+      margin: 0;
+      color: #4b5563;
+      font-weight: 600;
+    }
+
+    .products-pagination-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .products-pagination-btn {
+      padding: 0.75rem 1.25rem;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .products-pagination-btn:hover {
+      transform: translateY(-1px);
+      background: #d1fae5;
+    }
+
+    .products-pagination-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .skeleton-card {
+      pointer-events: none;
+    }
+
+    .skeleton-line,
+    .skeleton-button {
+      position: relative;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e5e7eb;
+    }
+
+    .skeleton-line::after,
+    .skeleton-button::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+      animation: products-shimmer 1.1s ease-in-out infinite;
+    }
+
+    .skeleton-line {
+      height: 12px;
+      margin-bottom: 0.75rem;
+    }
+
+    .skeleton-line.short {
+      width: 45%;
+    }
+
+    .skeleton-line.medium {
+      width: 68%;
+    }
+
+    .skeleton-button {
+      height: 42px;
+      margin-top: 1rem;
+    }
+
+    @keyframes products-shimmer {
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+
+      .product-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .product-card {
+        margin: 0;
+      }
+
+      .products-pagination {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-logo">
+        <i class="fas fa-seedling"></i>
+        <span>AgroSeva <span>Connect</span></span>
+      </a>
+      <ul class="navbar-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="area-selection.html" class="active">Find Shops</a></li>
+        <li><a href="feedback.html">Complaint</a></li>
+        <li><a href="login.html">Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Product Container -->
+  <div class="product-container">
+    <div class="product-header">
+      <div>
+        <h1 id="shopNameDisplay">Shop Products</h1>
+      </div>
+      <div class="search-box">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search products...">
+      </div>
+      <button class="table-view-btn" onclick="toggleTableView()">
+        <i class="fas fa-table"></i> Table View
+      </button>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid">
+      <!-- Product cards will be populated by JavaScript -->
+    </div>
+
+    <!-- Products Table -->
+    <div class="table-view" id="productsTable">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Unit</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <!-- Table rows will be populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+    <div id="productsPagination"></div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/ui-utils.js"></script>
+  <script src="../js/toast.js"></script>
+  <script src="../js/auth-utils.js"></script>
+  <script src="../js/products.js"></script>
+  <script src="../js/profile-menu.js"></script>
+</body>
+</html>

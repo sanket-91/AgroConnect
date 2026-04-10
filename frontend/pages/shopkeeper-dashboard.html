@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopkeeper Dashboard - AgroSeva Connect</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .dashboard-shell {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top right, rgba(16, 185, 129, 0.12), transparent 28%),
+        linear-gradient(180deg, #f7fef9 0%, #f8fbff 100%);
+      padding: 2rem;
+    }
+
+    .dashboard-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .dashboard-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .dashboard-topbar h1 {
+      margin-bottom: 0.35rem;
+    }
+
+    .dashboard-topbar p {
+      color: #64748b;
+      margin: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 0.9rem 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 14px 30px rgba(16, 185, 129, 0.22);
+    }
+
+    .action-btn.secondary {
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #dbe4ee;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card,
+    .panel {
+      background: #ffffff;
+      border-radius: 22px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .stat-card {
+      padding: 1.4rem;
+    }
+
+    .stat-label {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .stat-meta {
+      color: #059669;
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+    }
+
+    .panel {
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 0.95rem 0.8rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th {
+      color: #475569;
+      font-size: 0.9rem;
+      background: #f8fafc;
+    }
+
+    .table-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 0.55rem 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn.edit {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .mini-btn.delete {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    .badge.inactive {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .modal-shell {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 2000;
+    }
+
+    .modal-shell.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+      max-height: 90vh;
+      overflow: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: #0f172a;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .dashboard-shell {
+        padding: 1rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="dashboard-shell">
+    <div class="dashboard-wrap">
+      <div class="dashboard-topbar">
+        <div>
+          <h1 id="dashboardTitle">Shopkeeper Dashboard</h1>
+          <p id="dashboardSubtitle">Manage your shops and products from one place.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="action-btn secondary" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-label">My Shops</div>
+          <div class="stat-value" id="shopsCount">0</div>
+          <div class="stat-meta" id="activeShopsMeta">0 active</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">My Products</div>
+          <div class="stat-value" id="productsCount">0</div>
+          <div class="stat-meta" id="stockMeta">0 in stock</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Inventory Value</div>
+          <div class="stat-value" id="inventoryValue">Rs 0</div>
+          <div class="stat-meta">Based on current listed stock</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-label">Average Shop Rating</div>
+          <div class="stat-value" id="averageRating">0.0</div>
+          <div class="stat-meta">Across your listed shops</div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>My Shops</h2>
+          <button class="action-btn primary" id="addShopBtn">Add Shop</button>
+        </div>
+        <div id="shopsTableWrap"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>My Products</h2>
+          <button class="action-btn primary" id="addProductBtn">Add Product</button>
+        </div>
+        <div id="productsTableWrap"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-shell" id="shopModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="shopModalTitle">Add Shop</h3>
+        <button class="modal-close" type="button" data-close="shopModal">&times;</button>
+      </div>
+      <form id="shopForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="shopName">Shop Name</label>
+            <input id="shopName" required>
+          </div>
+          <div class="form-group">
+            <label for="shopCategory">Category</label>
+            <input id="shopCategory" placeholder="Seeds, Fertilizers, Tools...">
+          </div>
+          <div class="form-group">
+            <label for="shopPhone">Phone</label>
+            <input id="shopPhone" required>
+          </div>
+          <div class="form-group">
+            <label for="shopEmail">Email</label>
+            <input id="shopEmail" type="email">
+          </div>
+          <div class="form-group full">
+            <label for="shopLocation">Location</label>
+            <input id="shopLocation" required>
+          </div>
+          <div class="form-group full">
+            <label for="shopAddress">Address</label>
+            <input id="shopAddress">
+          </div>
+          <div class="form-group">
+            <label for="shopDistrict">District</label>
+            <select id="shopDistrict" required></select>
+          </div>
+          <div class="form-group">
+            <label for="shopTaluka">Taluka</label>
+            <select id="shopTaluka"></select>
+          </div>
+          <div class="form-group full">
+            <label for="shopVillage">Village</label>
+            <select id="shopVillage"></select>
+          </div>
+          <div class="form-group full">
+            <label for="shopDescription">Description</label>
+            <textarea id="shopDescription"></textarea>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="action-btn secondary" type="button" data-close="shopModal">Cancel</button>
+          <button class="action-btn primary" id="shopSubmitBtn" type="submit">Save Shop</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-shell" id="productModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Add Product</h3>
+        <button class="modal-close" type="button" data-close="productModal">&times;</button>
+      </div>
+      <form id="productForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="productShop">Shop</label>
+            <select id="productShop" required></select>
+          </div>
+          <div class="form-group">
+            <label for="productName">Product Name</label>
+            <input id="productName" required>
+          </div>
+          <div class="form-group">
+            <label for="productCategory">Category</label>
+            <input id="productCategory" required>
+          </div>
+          <div class="form-group">
+            <label for="productUnit">Unit</label>
+            <input id="productUnit" required>
+          </div>
+          <div class="form-group">
+            <label for="productPrice">Price</label>
+            <input id="productPrice" type="number" min="0" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label for="productQuantity">Quantity</label>
+            <input id="productQuantity" type="number" min="0" step="1" required>
+          </div>
+          <div class="form-group full">
+            <label for="productDescription">Description</label>
+            <textarea id="productDescription"></textarea>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="action-btn secondary" type="button" data-close="productModal">Cancel</button>
+          <button class="action-btn primary" id="productSubmitBtn" type="submit">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/ui-utils.js"></script>
+  <script src="../js/toast.js"></script>
+  <script src="../js/auth-utils.js"></script>
+  <script src="../js/shopkeeper-dashboard.js"></script>
+</body>
+</html>

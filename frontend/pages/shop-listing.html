@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Listings - AgroSeva Connect</title>
+  <meta name="description" content="Browse verified agricultural shops in your selected AgroSeva Connect area with paginated loading and fast filters.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 12px 32px rgba(15, 23, 42, 0.08)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="../css/shop-listing.css">
+</head>
+<body class="page-shop-listing">
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <a href="../index.html" class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-sm">
+          <i class="fas fa-seedling text-lg"></i>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-700">AgroSeva</p>
+          <p class="text-lg font-semibold tracking-tight text-slate-900">Connect</p>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
+        <a href="../index.html" class="transition hover:text-emerald-700">Home</a>
+        <a href="area-selection.html" class="text-emerald-700">Find Shops</a>
+        <a href="products.html" class="transition hover:text-emerald-700">Products</a>
+        <a href="feedback.html" class="transition hover:text-emerald-700">Complaint</a>
+      </nav>
+
+      <div class="relative">
+        <button
+          id="profileDropdownButton"
+          type="button"
+          class="flex items-center gap-3 rounded-full border border-slate-200 bg-white px-3 py-2 shadow-sm transition hover:border-emerald-200 hover:shadow-md"
+          aria-expanded="false"
+          aria-controls="profileDropdownMenu"
+        >
+          <div id="userInitial" class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 text-sm font-semibold text-emerald-700">U</div>
+          <div class="hidden text-left sm:block">
+            <p id="userNameDisplay" class="text-sm font-semibold text-slate-900">User Profile</p>
+            <p class="text-xs text-slate-500">Manage account</p>
+          </div>
+          <i class="fas fa-chevron-down text-xs text-slate-400"></i>
+        </button>
+
+        <div
+          id="profileDropdownMenu"
+          class="hidden absolute right-0 mt-3 w-64 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft"
+        >
+          <div class="border-b border-slate-100 px-4 py-4">
+            <p id="profileUserName" class="text-sm font-semibold text-slate-900">User Name</p>
+            <p id="profileUserEmail" class="mt-1 text-sm text-slate-500">user@email.com</p>
+          </div>
+          <div class="p-2 text-sm text-slate-600">
+            <a href="profile.html" class="flex items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-slate-50 hover:text-emerald-700">
+              <i class="fas fa-user text-slate-400"></i>
+              <span>My Profile</span>
+            </a>
+            <a href="settings.html" class="mt-1 flex items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-slate-50 hover:text-emerald-700">
+              <i class="fas fa-gear text-slate-400"></i>
+              <span>Settings</span>
+            </a>
+            <a id="profileLogoutBtn" href="#" role="button" class="mt-1 flex items-center gap-3 rounded-xl px-3 py-2 text-rose-600 transition hover:bg-rose-50">
+              <i class="fas fa-right-from-bracket"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="pb-12">
+    <section class="border-b border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-slate-50">
+      <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <nav class="shop-breadcrumb mb-5 flex flex-wrap items-center gap-2 text-sm text-slate-500" aria-label="Breadcrumb">
+          <a href="../index.html" class="font-medium text-slate-600 transition hover:text-emerald-700">Home</a>
+          <i class="fas fa-chevron-right text-[10px] text-slate-400"></i>
+          <span id="districtName" class="rounded-full bg-white px-3 py-1 font-medium text-slate-700 shadow-sm">District</span>
+          <i class="fas fa-chevron-right text-[10px] text-slate-400"></i>
+          <span id="talukaName" class="rounded-full bg-white px-3 py-1 font-medium text-slate-700 shadow-sm">Taluka</span>
+          <i class="fas fa-chevron-right text-[10px] text-slate-400"></i>
+          <span id="villageName" class="rounded-full bg-emerald-100 px-3 py-1 font-medium text-emerald-700 shadow-sm">Village</span>
+        </nav>
+
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">
+              <i class="fas fa-location-dot"></i>
+              Selected Location
+            </span>
+            <h1 id="selectedAreaTitle" class="mt-4 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+              Choose an area to browse shops
+            </h1>
+            <p id="selectedAreaDescription" class="mt-3 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+              Your selected district, taluka, and village will appear here so the results feel clearly tied to the location you chose.
+            </p>
+            <p id="shopsSubtitle" class="mt-4 text-sm font-medium text-slate-500 sm:text-base">
+              Explore verified agri shops, compare ratings, and quickly browse stores for your selected area.
+            </p>
+          </div>
+
+          <div class="grid w-full max-w-sm grid-cols-2 gap-3 rounded-3xl border border-white/80 bg-white/80 p-4 shadow-soft backdrop-blur">
+            <div class="rounded-2xl bg-slate-50 p-4">
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Results</p>
+              <p id="shopCount" class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">0</p>
+            </div>
+            <div class="rounded-2xl bg-emerald-50 p-4">
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">Focus</p>
+              <p id="shopCountLabel" class="mt-3 text-sm font-medium leading-6 text-emerald-800">
+                Shops matching your selected area will appear here.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div class="shop-toolbar rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div id="resultsSummary" class="min-w-0 flex-1">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p class="text-sm font-semibold text-slate-900">Showing shops for your selected area</p>
+                <p class="text-sm text-slate-500">Use the filters to narrow the list by trust, rating, or best price.</p>
+              </div>
+              <span class="inline-flex h-11 min-w-[44px] items-center justify-center rounded-full bg-emerald-50 px-4 text-sm font-semibold text-emerald-700">0</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 lg:justify-end">
+            <div class="hidden flex-wrap items-center gap-2 md:flex">
+              <button type="button" class="filter-button inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition" data-filter="all" onclick="filterShops('all')">
+                <i class="fas fa-border-all"></i>
+                <span>All Shops</span>
+              </button>
+              <button type="button" class="filter-button inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition" data-filter="verified" onclick="filterShops('verified')">
+                <i class="fas fa-circle-check"></i>
+                <span>Verified</span>
+              </button>
+              <button type="button" class="filter-button inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition" data-filter="rating" onclick="filterShops('rating')">
+                <i class="fas fa-star"></i>
+                <span>Top Rated</span>
+              </button>
+              <button type="button" class="filter-button inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition" data-filter="price" onclick="filterShops('price')">
+                <i class="fas fa-tags"></i>
+                <span>Best Price</span>
+              </button>
+            </div>
+
+            <button
+              id="mobileFilterToggle"
+              type="button"
+              class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-emerald-200 hover:text-emerald-700 md:hidden"
+            >
+              <i class="fas fa-sliders"></i>
+              <span>Filters</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="shopsGrid" class="shop-grid mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <!-- Shop cards will be populated by JavaScript -->
+      </div>
+      <div id="shopsPagination" class="mt-6"></div>
+    </section>
+  </main>
+
+  <div id="mobileFilterBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/40 md:hidden"></div>
+
+  <aside
+    id="mobileFilterSheet"
+    class="pointer-events-none fixed inset-x-0 bottom-0 z-50 translate-y-full rounded-t-[28px] border border-slate-200 bg-white p-5 shadow-2xl transition-transform duration-300 md:hidden"
+    aria-hidden="true"
+  >
+    <div class="mx-auto max-w-md">
+      <div class="mb-5 flex items-center justify-between">
+        <div>
+          <p class="text-lg font-semibold text-slate-900">Filter Shops</p>
+          <p class="text-sm text-slate-500">Quick toggles for trust, rating, and pricing.</p>
+        </div>
+        <button id="mobileFilterClose" type="button" class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3">
+        <button type="button" class="filter-button inline-flex items-center justify-center gap-2 rounded-full border px-4 py-3 text-sm font-medium transition" data-filter="all" onclick="filterShops('all')">
+          <i class="fas fa-border-all"></i>
+          <span>All Shops</span>
+        </button>
+        <button type="button" class="filter-button inline-flex items-center justify-center gap-2 rounded-full border px-4 py-3 text-sm font-medium transition" data-filter="verified" onclick="filterShops('verified')">
+          <i class="fas fa-circle-check"></i>
+          <span>Verified</span>
+        </button>
+        <button type="button" class="filter-button inline-flex items-center justify-center gap-2 rounded-full border px-4 py-3 text-sm font-medium transition" data-filter="rating" onclick="filterShops('rating')">
+          <i class="fas fa-star"></i>
+          <span>Top Rated</span>
+        </button>
+        <button type="button" class="filter-button inline-flex items-center justify-center gap-2 rounded-full border px-4 py-3 text-sm font-medium transition" data-filter="price" onclick="filterShops('price')">
+          <i class="fas fa-tags"></i>
+          <span>Best Price</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/ui-utils.js"></script>
+  <script src="../js/toast.js"></script>
+  <script src="../js/auth-utils.js"></script>
+  <script src="../js/shop-listing.js"></script>
+</body>
+</html>

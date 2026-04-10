@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Area Selection - AgroSeva Connect</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .wizard-container {
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(56, 189, 248, 0.08) 100%);
+      padding: 4rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wizard-container::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .wizard-card {
+      background: white;
+      border-radius: 24px;
+      padding: 3rem;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(16, 185, 129, 0.15);
+      animation: slideInUp 0.6s ease-out;
+      position: relative;
+      z-index: 10;
+      border: 1px solid rgba(16, 185, 129, 0.1);
+    }
+
+    .wizard-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .wizard-header h1 {
+      color: #10b981;
+      margin-bottom: 0.5rem;
+      font-size: 2rem;
+    }
+
+    .wizard-header p {
+      color: #6b7280;
+      font-size: 1rem;
+    }
+
+    .step-content {
+      min-height: 300px;
+      display: none;
+      animation: fadeInUp 0.5s ease-out forwards;
+      opacity: 0;
+    }
+
+    .step-content.active {
+      display: block;
+      opacity: 1;
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .step-icon {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .step-icon i {
+      font-size: 3rem;
+      color: #34d399;
+    }
+
+    .step-title {
+      font-size: 1.5rem;
+      color: #1f2937;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .form-group-wrapper {
+      margin-bottom: 2rem;
+    }
+
+    .form-group-wrapper label {
+      display: block;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .form-group-wrapper select {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 14px;
+      font-size: 1rem;
+      background: linear-gradient(95deg, #f9fafb 0%, #ffffff 100%);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      font-weight: 500;
+      color: #1f2937;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310b981' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 20px;
+      padding-right: 2.5rem;
+    }
+
+    .form-group-wrapper select:hover:not(:disabled) {
+      border-color: #34d399;
+      background-color: #f0fdf4;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+    }
+
+    .form-group-wrapper select:focus {
+      outline: none;
+      border-color: #10b981;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15), 0 4px 12px rgba(16, 185, 129, 0.2);
+    }
+
+    .form-group-wrapper select:disabled {
+      background-color: #f3f4f6;
+      cursor: not-allowed;
+      opacity: 0.7;
+      color: #9ca3af;
+    }
+
+    .form-group-wrapper select option {
+      padding: 0.5rem;
+      margin: 0.25rem 0;
+      background: white;
+      color: #1f2937;
+    }
+
+    .form-group-wrapper select option:disabled {
+      background: #f0fdf4;
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    .selected-value {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      padding: 0.875rem 1rem;
+      border-radius: 14px;
+      margin: 1.5rem 0;
+      color: #16a34a;
+      font-weight: 700;
+      text-align: center;
+      animation: slideInDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: none;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.15);
+      position: relative;
+    }
+
+    .selected-value::before {
+      content: '✓ ';
+      color: #22c55e;
+      font-weight: 800;
+      margin-right: 0.5rem;
+    }
+
+    .selected-value.show {
+      display: block;
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .wizard-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      justify-content: center;
+    }
+
+    .btn-wizard {
+      padding: 0.875rem 1.75rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-prev {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .btn-prev:hover {
+      background: #e5e7eb;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+      color: white;
+      flex: 1;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-next:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-next:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .completion-message {
+      text-align: center;
+      display: none;
+      animation: slideInUp 0.6s ease-out;
+    }
+
+    .completion-message.show {
+      display: block;
+    }
+
+    .completion-icon {
+      font-size: 4rem;
+      color: #10b981;
+      margin-bottom: 1rem;
+      animation: bounce 1s ease-in-out infinite;
+    }
+
+    .completion-message h2 {
+      color: #1f2937;
+      margin-bottom: 1rem;
+    }
+
+    .completion-message p {
+      color: #6b7280;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-view-shops {
+      background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+      color: white;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-view-shops:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .wizard-card {
+        padding: 2rem;
+      }
+
+      .step-content {
+        min-height: auto;
+      }
+
+      .wizard-buttons {
+        flex-direction: column;
+      }
+
+      .btn-next {
+        flex: unset;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="navbar-logo">
+        <i class="fas fa-seedling"></i>
+        <span>AgroSeva <span>Connect</span></span>
+      </a>
+      <ul class="navbar-menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="area-selection.html" class="active">Find Shops</a></li>
+        <li><a href="feedback.html">Complaint</a></li>
+        <li><a href="login.html">Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Wizard Container -->
+  <div class="wizard-container">
+    <div class="wizard-card">
+      <!-- Progress Bar -->
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 33.33%;"></div>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="step-indicator">
+        <div class="step active" id="step1">
+          <div class="step-circle">1</div>
+          <div class="step-label">District</div>
+        </div>
+        <div class="step" id="step2">
+          <div class="step-circle">2</div>
+          <div class="step-label">Taluka</div>
+        </div>
+        <div class="step" id="step3">
+          <div class="step-circle">3</div>
+          <div class="step-label">Village</div>
+        </div>
+      </div>
+
+      <!-- Wizard Header -->
+      <div class="wizard-header">
+        <h1 id="wizardTitle">Select District</h1>
+        <p id="wizardSubtitle">Choose your district to get started</p>
+      </div>
+
+      <!-- Step 1: District -->
+      <div class="step-content active" id="step1-content">
+        <div class="step-icon">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <div class="step-title">Select Your District</div>
+        <div class="form-group-wrapper">
+          <label for="district">District *</label>
+          <select id="district" required onchange="handleDistrictChange()">
+            <option value="">Choose a district...</option>
+          </select>
+        </div>
+        <div class="selected-value" id="districtDisplay"></div>
+      </div>
+
+      <!-- Step 2: Taluka -->
+      <div class="step-content" id="step2-content">
+        <div class="step-icon">
+          <i class="fas fa-map"></i>
+        </div>
+        <div class="step-title">Select Your Taluka</div>
+        <div class="form-group-wrapper">
+          <label for="taluka">Taluka *</label>
+          <select id="taluka" required onchange="handleTalukaChange()">
+            <option value="">Choose a taluka...</option>
+          </select>
+        </div>
+        <div class="selected-value" id="talukaDisplay"></div>
+      </div>
+
+      <!-- Step 3: Village -->
+      <div class="step-content" id="step3-content">
+        <div class="step-icon">
+          <i class="fas fa-home"></i>
+        </div>
+        <div class="step-title">Select Your Village</div>
+        <div class="form-group-wrapper">
+          <label for="village">Village *</label>
+          <select id="village" required onchange="handleVillageChange()">
+            <option value="">Choose a village...</option>
+          </select>
+        </div>
+        <div class="selected-value" id="villageDisplay"></div>
+      </div>
+
+      <!-- Completion Message -->
+      <div class="completion-message" id="completionMessage">
+        <div class="completion-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h2>Perfect! 🎉</h2>
+        <p id="locationSummary"></p>
+        <a href="shop-listing.html" class="btn-view-shops">
+          View Available Shops
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <!-- Buttons -->
+      <div class="wizard-buttons" id="wizardButtons">
+        <button class="btn-wizard btn-prev" id="btnPrev" style="display: none;" onclick="prevStep()">
+          <i class="fas fa-arrow-left"></i> Previous
+        </button>
+        <button class="btn-wizard btn-next" id="btnNext" disabled onclick="nextStep()">
+          Next <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/ui-utils.js"></script>
+  <script src="../js/toast.js"></script>
+  <script src="../js/auth-utils.js"></script>
+  <script src="../js/area-selection.js"></script>
+  <script src="../js/profile-menu.js"></script>
+</body>
+</html>
